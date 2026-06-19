@@ -1,0 +1,52 @@
+# Render Blueprint — Vestir API + persistent disk
+# Docs: docs/DEPLOY_RENDER_SUPABASE.md
+services:
+  - type: web
+    name: vestir-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: standard
+    region: oregon
+    healthCheckPath: /health
+    disk:
+      name: vestir-data
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: DEBUG
+        value: "false"
+      - key: DEBUG_EXPORTS_ENABLED
+        value: "false"
+      - key: WORN_EXTRACTION_DEBUG
+        value: "false"
+      - key: EXPOSE_API_DOCS
+        value: "0"
+      - key: PAYWALL_ENABLED
+        value: "1"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: wardrobe
+      - key: SUPABASE_AUTH_REQUIRED
+        value: "1"
+      - key: REVENUECAT_SUBSCRIPTION_REQUIRED
+        value: "1"
+      - key: REVENUECAT_API_KEY
+        sync: false
+      - key: REVENUECAT_ENTITLEMENT_ID
+        value: Vestir Pro

@@ -1,0 +1,1 @@
+"""FASHN Human Parser integration."""

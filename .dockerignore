@@ -1,0 +1,17 @@
+**/.git
+**/__pycache__
+**/.venv
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+data/storage/uploads
+data/storage/debug
+vestir/
+chefic's_codex_version/
+finish_my_fit_final/
+fitted_tryon/
+sandbox_vestir_new_pipeline 2/frontend/node_modules
+sandbox_vestir_new_pipeline 2/frontend/dist
+*.md
+!pipeline_next/requirements.txt

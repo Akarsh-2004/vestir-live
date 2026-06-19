@@ -1,0 +1,241 @@
+# =====================================================
+# ML / AI PROJECT GITIGNORE
+# =====================================================
+
+# =====================================================
+# MODEL FILES
+# =====================================================
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.keras
+*.onnx
+*.pb
+*.tflite
+*.weights
+*.safetensors
+
+# Exception: ship fine-tuned garment YOLO for live scan
+!data/models/garment-classifier/weights/best.pt
+
+# Common model directories
+models/
+checkpoints/
+weights/
+artifacts/
+runs/
+outputs/
+
+# =====================================================
+# DATASETS
+# =====================================================
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+*.feather
+
+# Large dataset folders
+dataset/
+datasets/
+training_data/
+raw_data/
+processed_data/
+
+# Runtime data — keep fine-tuned garment weights only
+data/*
+!data/models/
+data/models/*
+!data/models/garment-classifier/
+data/models/garment-classifier/*
+!data/models/garment-classifier/weights/
+data/models/garment-classifier/weights/*
+!data/models/garment-classifier/weights/best.pt
+
+garment-classifier.v1i.yolov11/
+garment-classifier.v1i.yolov11.zip
+garment-classifier.v1i.yolov8.zip
+
+# Keep sample data if needed
+!sample_data/
+!examples/data/
+
+# =====================================================
+# EXPERIMENT TRACKING
+# =====================================================
+mlruns/
+wandb/
+tensorboard/
+tb_logs/
+lightning_logs/
+
+# =====================================================
+# PYTHON
+# =====================================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+virtualenv/
+
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Type checking
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Ruff
+.ruff_cache/
+
+# PyCharm
+.idea/
+
+# =====================================================
+# NODE.JS
+# =====================================================
+node_modules/
+
+# Package managers
+.npm/
+.pnpm-store/
+
+# Build outputs
+.next/
+.nuxt/
+.svelte-kit/
+dist/
+build/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Coverage
+coverage/
+
+# =====================================================
+# REACT / VITE
+# =====================================================
+.vite/
+vite.svg
+
+# =====================================================
+# ENVIRONMENT VARIABLES
+# =====================================================
+.env
+.env.*
+!.env.example
+
+# Secrets
+secrets.json
+credentials.json
+service-account.json
+
+# =====================================================
+# DATABASES
+# =====================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# =====================================================
+# LOGS
+# =====================================================
+*.log
+logs/
+log/
+
+# =====================================================
+# CACHE
+# =====================================================
+.cache/
+tmp/
+temp/
+
+# HuggingFace
+.huggingface/
+hf_cache/
+
+# Transformers
+transformers_cache/
+
+# =====================================================
+# DOCKER
+# =====================================================
+.docker/
+
+# =====================================================
+# VS CODE
+# =====================================================
+.vscode/
+
+# =====================================================
+# MACOS
+# =====================================================
+.DS_Store
+
+# =====================================================
+# WINDOWS
+# =====================================================
+Thumbs.db
+desktop.ini
+
+# =====================================================
+# LINUX
+# =====================================================
+*~
+
+# =====================================================
+# SECURITY REPORTS / OUTPUTS
+# =====================================================
+reports/
+scan_results/
+generated_reports/
+
+# =====================================================
+# MISC GENERATED FILES
+# =====================================================
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# =====================================================
+# TERRAFORM (if used)
+# =====================================================
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# =====================================================
+# LOCAL CONFIG
+# =====================================================
+local_settings.py
+config.local.*

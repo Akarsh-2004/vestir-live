@@ -1,0 +1,60 @@
+/* Mobile-first foundations (Vestir handoff: 430px max, 100dvh, touch) */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100dvh;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+.vestir-app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  min-height: 100svh;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* Touch targets — minimum 44px */
+.icon-button,
+.primary-button,
+.secondary-button,
+.grid-cell,
+.addon-garment-card,
+.sheet-option,
+.wardrobe-pill,
+.category-chip,
+.view-toggle-btn,
+.fab {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .primary-button {
+    min-height: 48px;
+  }
+}
+
+/* Prevent iOS zoom on inputs */
+@media (max-width: 430px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

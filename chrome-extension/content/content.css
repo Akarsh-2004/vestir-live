@@ -1,0 +1,165 @@
+#vestir-float-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #22c55e;
+  color: #000;
+  border: none;
+  border-radius: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#vestir-float-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(34, 197, 94, 0.5);
+}
+#vestir-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #1a1a1a;
+  color: #e5e5e5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: vestir-slide-in 0.3s ease;
+  max-width: 320px;
+}
+#vestir-toast.success { border-left: 4px solid #22c55e; }
+#vestir-toast.error { border-left: 4px solid #f87171; }
+#vestir-toast.info { border-left: 4px solid #60a5fa; }
+@keyframes vestir-slide-in {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Try-On Result Overlay */
+#vestir-tryon-result {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vestir-tryon-backdrop {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+.vestir-tryon-card {
+  position: relative;
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 90vw;
+  max-height: 90vh;
+  box-shadow: 0 16px 64px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #e5e5e5;
+  overflow: auto;
+}
+.vestir-tryon-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #22c55e;
+}
+.vestir-tryon-card img {
+  max-width: 400px;
+  max-height: 500px;
+  border-radius: 12px;
+  border: 2px solid #333;
+}
+.vestir-tryon-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+.vestir-tryon-close:hover { color: #f87171; }
+.vestir-tryon-hint {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: #888;
+}
+.vestir-tryon-hint.error {
+  color: #f87171;
+}
+.vestir-tryon-path {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+  word-break: break-all;
+}
+.vestir-tryon-close-btn {
+  margin-top: 12px;
+  padding: 8px 24px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #222;
+  color: #e5e5e5;
+  font-size: 14px;
+  cursor: pointer;
+}
+.vestir-tryon-close-btn:hover { border-color: #22c55e; }
+
+/* Try-On Spinner */
+.vestir-tryon-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #333;
+  border-top: 4px solid #22c55e;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: vestir-spin 1s linear infinite;
+}
+@keyframes vestir-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vestir-model-loading {
+  filter: saturate(0.4) brightness(0.85);
+  transition: filter 0.2s;
+}
+
+.vestir-model-generated {
+  outline: 2px solid rgba(34, 197, 94, 0.85);
+  outline-offset: 1px;
+}
+
+.vestir-model-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2147483646;
+  background: rgba(34, 197, 94, 0.95);
+  color: #001a08;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  pointer-events: none;
+}

@@ -1,0 +1,1 @@
+"""Vestir Addon pipeline stages."""

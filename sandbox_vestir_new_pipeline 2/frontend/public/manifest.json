@@ -1,0 +1,10 @@
+{
+  "name": "Vestir",
+  "short_name": "Vestir",
+  "description": "Catalogue your wardrobe from photos. AI tagging and organisation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F5F1",
+  "theme_color": "#F8F5F1",
+  "orientation": "portrait-primary"
+}

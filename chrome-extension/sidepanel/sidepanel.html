@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestir Try-On Studio</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Vestir Studio</h1>
+      <span id="connectionStatus" class="status-dot"></span>
+    </header>
+
+    <nav id="tabs">
+      <button class="tab active" data-tab="tryon">Try-On</button>
+      <button class="tab" data-tab="wardrobe">Wardrobe</button>
+      <button class="tab" data-tab="finish">Finish My Fit</button>
+    </nav>
+
+    <div id="tryonTab" class="tab-content active">
+      <section id="photoSection">
+        <h2>Your Photo</h2>
+        <div id="photoDropzone" class="dropzone">
+          <p>Drop your photo here or click to upload</p>
+          <input type="file" id="photoInput" accept="image/*" hidden />
+        </div>
+        <div id="photoPreview" class="preview hidden">
+          <img id="userPhotoImg" alt="Your photo" />
+          <button id="changePhotoBtn" class="small-btn">Change</button>
+        </div>
+      </section>
+
+      <section id="garmentSection">
+        <h2>Select Garment</h2>
+        <div class="search-row">
+          <input type="text" id="garmentSearch" placeholder="Search wardrobe..." />
+          <button id="garmentSearchBtn">Search</button>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-cat="all">All</button>
+          <button class="filter-btn" data-cat="top">Tops</button>
+          <button class="filter-btn" data-cat="bottom">Bottoms</button>
+          <button class="filter-btn" data-cat="shoes">Shoes</button>
+        </div>
+        <div id="garmentList"></div>
+      </section>
+
+      <button id="tryonBtn" class="primary-btn" disabled>Try On</button>
+      <div id="tryonResult" class="hidden">
+        <h3>Result</h3>
+        <img id="tryonResultImg" alt="Try-on result" />
+      </div>
+    </div>
+
+    <div id="wardrobeTab" class="tab-content">
+      <div class="search-row">
+        <input type="text" id="wardrobeSearch" placeholder="Search..." />
+        <button id="wardrobeSearchBtn">Search</button>
+      </div>
+      <div id="wardrobeGrid"></div>
+    </div>
+
+    <div id="finishTab" class="tab-content">
+      <section>
+        <h2>Lock a piece, complete the look</h2>
+        <div class="search-row">
+          <input type="text" id="finishSearch" placeholder="Find item to lock..." />
+          <button id="finishSearchBtn">Search</button>
+        </div>
+        <div id="finishLockList"></div>
+        <div id="finishSuggestions"></div>
+      </section>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

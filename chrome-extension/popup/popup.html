@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestir AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Vestir AI</h1>
+      <button id="settingsBtn" title="Settings">⚙️</button>
+    </header>
+
+    <section id="statusSection">
+      <div id="connectionStatus" class="status-badge disconnected">Disconnected</div>
+    </section>
+
+    <section id="profileSection">
+      <h2>Your Identity</h2>
+      <p class="section-desc">Upload photos of yourself so AI can generate try-ons with your face and body.</p>
+      <div class="photo-grid">
+        <div class="photo-slot">
+          <div class="slot-label">Front</div>
+          <div id="frontPreview" class="slot-preview"><span>📷</span></div>
+          <button class="photo-upload-btn" data-slot="front">Upload</button>
+        </div>
+        <div class="photo-slot">
+          <div class="slot-label">Side</div>
+          <div id="sidePreview" class="slot-preview"><span>📷</span></div>
+          <button class="photo-upload-btn" data-slot="side">Upload</button>
+        </div>
+        <div class="photo-slot">
+          <div class="slot-label">Back</div>
+          <div id="backPreview" class="slot-preview"><span>📷</span></div>
+          <button class="photo-upload-btn" data-slot="back">Upload</button>
+        </div>
+      </div>
+      <input type="file" id="profileInput" accept="image/*" hidden />
+      <div id="avatarStatus" class="avatar-status hidden"></div>
+      <div class="profile-actions">
+        <button id="generateAvatarBtn" class="action-btn" disabled>✨ Studio Avatar (optional)</button>
+        <button id="clearPhotosBtn" class="small-btn danger hidden">Clear All</button>
+      </div>
+    </section>
+
+    <section id="searchSection">
+      <h2>Search Wardrobe</h2>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="e.g. black hoodie" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <section id="actionsSection">
+      <h2>Quick Actions</h2>
+      <button id="modelPageBtn" class="action-btn">🧍 Become Model On This Page</button>
+      <button id="tryOnPageBtn" class="action-btn">👕 Try On This Page</button>
+      <button id="openSidePanelBtn" class="action-btn">🖼️ Open Try-On Studio</button>
+      <button id="addCurrentPageBtn" class="action-btn">📸 Add Product From Page</button>
+    </section>
+
+    <section id="tryonResultSection" class="hidden">
+      <h2>Last Try-On</h2>
+      <div id="tryonResultContainer">
+        <img id="tryonResultImg" alt="Try-on result" />
+        <button id="clearTryonBtn" class="small-btn danger">Clear</button>
+      </div>
+    </section>
+
+    <section id="recentSection">
+      <h2>Recently Added</h2>
+      <div id="recentItems"></div>
+    </section>
+
+    <footer>
+      <span id="version">v1.0.0</span>
+      <a href="#" id="openWardrobeLink">Open Wardrobe →</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

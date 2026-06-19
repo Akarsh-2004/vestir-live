@@ -1,0 +1,106 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f0f0f;
+  color: #e5e5e5;
+  font-size: 14px;
+  width: 100%;
+  min-height: 100vh;
+}
+#app { padding: 12px; }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+header h1 { font-size: 18px; font-weight: 700; }
+.status-dot {
+  width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+}
+.status-dot.connected { background: #4ade80; }
+.status-dot.disconnected { background: #f87171; }
+
+#tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #222;
+}
+.tab {
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab.active { color: #22c55e; border-bottom-color: #22c55e; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+h2 { font-size: 13px; font-weight: 600; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+
+.search-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.search-row input {
+  flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #333;
+  background: #1a1a1a; color: #e5e5e5; font-size: 14px; outline: none;
+}
+.search-row input:focus { border-color: #22c55e; }
+.search-row button {
+  padding: 8px 16px; border-radius: 8px; border: none;
+  background: #22c55e; color: #000; font-weight: 600; cursor: pointer;
+}
+.search-row button:hover { background: #16a34a; }
+
+.filter-row { display: flex; gap: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 4px 12px; border-radius: 16px; border: 1px solid #333;
+  background: #1a1a1a; color: #888; font-size: 12px; cursor: pointer;
+}
+.filter-btn.active { border-color: #22c55e; color: #22c55e; background: #0a2e14; }
+
+.dropzone {
+  border: 2px dashed #333; border-radius: 12px; padding: 24px;
+  text-align: center; cursor: pointer; margin-bottom: 8px; transition: border-color 0.2s;
+}
+.dropzone:hover { border-color: #22c55e; }
+.dropzone p { color: #888; font-size: 13px; }
+
+.preview { position: relative; margin-bottom: 8px; }
+.preview img { width: 100%; border-radius: 8px; }
+.hidden { display: none !important; }
+
+.small-btn {
+  padding: 4px 12px; border-radius: 6px; border: 1px solid #333;
+  background: #1a1a1a; color: #e5e5e5; font-size: 12px; cursor: pointer; margin-top: 4px;
+}
+
+#garmentList, #wardrobeGrid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 300px; overflow-y: auto; margin-bottom: 12px;
+}
+.garment-card {
+  padding: 6px; border-radius: 8px; background: #1a1a1a; cursor: pointer;
+  border: 2px solid transparent; transition: border-color 0.2s;
+}
+.garment-card:hover { border-color: #333; }
+.garment-card.selected { border-color: #22c55e; }
+.garment-card img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 4px; background: #222; }
+.garment-card .name { font-size: 11px; margin-top: 4px; color: #aaa; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.primary-btn {
+  display: block; width: 100%; padding: 12px; border-radius: 10px;
+  border: none; background: #22c55e; color: #000; font-size: 16px;
+  font-weight: 700; cursor: pointer; margin-bottom: 12px;
+}
+.primary-btn:disabled { background: #333; color: #666; cursor: not-allowed; }
+.primary-btn:hover:not(:disabled) { background: #16a34a; }
+
+#tryonResult img { width: 100%; border-radius: 8px; margin-top: 8px; }
+
+#finishLockList, #finishSuggestions { margin-top: 8px; }
+.suggestion-section { margin-bottom: 12px; }
+.suggestion-section h3 { font-size: 12px; color: #888; text-transform: uppercase; }
